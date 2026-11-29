@@ -1,0 +1,16 @@
+{
+  "name": "shopscale",
+  "version": "1.0.0",
+  "description": "ShopScale: Scalable E-Commerce Platform with Advanced Backend System Design",
+  "private": true,
+  "scripts": {
+    "test": "powershell -ExecutionPolicy Bypass -File ./test-system.ps1",
+    "test:concurrency": "npx ts-node scripts/test-flash-sale.ts",
+    "docker:up": "docker-compose up -d --build",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  }
+}
