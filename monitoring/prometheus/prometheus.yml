@@ -1,0 +1,49 @@
+# ==============================================================================
+# Prometheus Scrape Configuration for ShopScale Distributed Architecture
+# ==============================================================================
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+  scrape_timeout: 4s
+
+scrape_configs:
+  # Self-monitoring
+  - job_name: 'prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # 3 Express Backend API Replicas
+  - job_name: 'backend-api-replicas'
+    scrape_interval: 5s
+    metrics_path: '/metrics'
+    static_configs:
+      - targets:
+          - 'backend-api-1:4000'
+          - 'backend-api-2:4000'
+          - 'backend-api-3:4000'
+        labels:
+          environment: 'production'
+          service: 'backend-api'
+
+  # Standalone Background Worker Microservice
+  - job_name: 'worker-service'
+    scrape_interval: 5s
+    metrics_path: '/metrics'
+    static_configs:
+      - targets:
+          - 'worker-service:9102'
+        labels:
+          environment: 'production'
+          service: 'worker-service'
+
+  # External Payment Mock Service
+  - job_name: 'payment-mock-service'
+    metrics_path: '/health'
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - 'payment-mock-service:5001'
+        labels:
+          environment: 'production'
+          service: 'payment-mock'
